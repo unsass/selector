@@ -9,6 +9,21 @@
 @use "./functions";
 
 ///
+/// Check whether a string starts with a digit, which must be escaped in a class name.
+///
+/// @param {string} $string - The string to test.
+///
+/// @return {bool} `true` if the first character is a digit.
+///
+/// @access private
+///
+@function _starts-with-digit($string) {
+    $first: string.slice($string, 1, 1);
+
+    @return $first != "" and string.index("0123456789", $first) != null;
+}
+
+///
 /// @example - scss
 ///   @include selector.create("foo") {
 ///     color: darkcyan;
@@ -97,14 +112,14 @@
 
         @if type.is-list($scope) {
             @each $key in $scope {
-                @if type.is-number(string.to-number(string.slice($key, 1, $end-at: 1))) {
+                @if _starts-with-digit($key) {
                     $key: string.replace(\3 #{string.unquote($key)}, " ");
                 }
 
                 $class: $class + "#{$key}\\#{$separator}";
             }
         } @else {
-            @if type.is-number(string.to-number(string.slice($scope, 1, $end-at: 1))) {
+            @if _starts-with-digit($scope) {
                 $scope: string.replace(\3 #{string.unquote($scope)}, " ");
             }
 

@@ -125,6 +125,22 @@
             }
         }
 
+        @include it("Should return a scoped multiclasses selector with number.") {
+            @include assert {
+                @include output(false) {
+                    @include selector.create("foo", ("2xl", "md")) {
+                        color: darkcyan;
+                    }
+                }
+
+                @include expect(false) {
+                    .\32 xl\:md\:foo {
+                        color: darkcyan;
+                    }
+                }
+            }
+        }
+
         @include it("Should return a scoped class selector with custom separator.") {
             @include assert {
                 @include output(false) {
