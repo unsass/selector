@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.6.1](https://github.com/unsass/selector/compare/v1.6.0...v1.6.1) (2026-12-16)
+
+### Bug Fixes
+
+* **mixins:** detect a leading digit in a scope without to-number() ([b16f310](https://github.com/unsass/selector/commit/b16f31022dfd897303e31991386b543d95737f61))
+* **mixins:** reject a pseudo-class and a pseudo-element together in create() ([7a343c6](https://github.com/unsass/selector/commit/7a343c6fbc1b23f89074ce63e3959ba73957e559))
+
 ## [1.6.0](https://github.com/unsass/selector/compare/v1.5.0...v1.6.0) (2026-09-19)
 
 ### Dependencies
