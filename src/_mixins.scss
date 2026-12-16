@@ -13,7 +13,7 @@
 ///
 /// @param {string} $string - The string to test.
 ///
-/// @return {bool} `true` if the first character is a digit.
+/// @return {boolean} `true` when the first character is a digit, `false` otherwise.
 ///
 /// @access private
 ///
@@ -24,56 +24,76 @@
 }
 
 ///
-/// @example - scss
+/// Create a class selector, optionally scoped, suffixed, or extended with a pseudo-class or pseudo-element.
+///
+/// A leading digit in a scope is escaped automatically, so `2xl` stays a valid class name.
+///
+/// @example scss
 ///   @include selector.create("foo") {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   @include selector.create("foo", "md") {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .md\:foo {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
+///   @include selector.create("foo", "md", $suffix: true) {
+///     color: darkcyan;
+///   }
+///
+/// @example css
+///   .foo\:md {
+///     color: darkcyan;
+///   }
+///
+/// @example scss
 ///   @include selector.create("foo", $pseudo-class: "hover") {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo:hover {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - scss
+/// @example scss
 ///   @include selector.create("foo", $pseudo-element: "before") {
 ///     color: darkcyan;
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   .foo::before {
 ///     color: darkcyan;
 ///   }
 ///
-/// @param {string} $selector - Selector name.
-/// @param {string | list} $scope [null] - Selector affix value.
-/// @param {string} $separator [":"] - Selector affix separator.
-/// @param {boolean} $suffix [false] - Use suffix instead of prefix.
-/// @param {string} $pseudo-class [null] - Selector pseudo-class.
-/// @param {string} $pseudo-element [null] - Selector pseudo-element.
+/// @param {string | list} $selector - Class name, with or without the leading `.`.
+/// @param {string | list} $scope [null] - One or more scopes to add, such as a breakpoint or a state.
+/// @param {string} $separator [":"] - Separator between the scope and the class name.
+/// @param {boolean} $suffix [false] - Append the scope after the class name instead of prefixing it.
+/// @param {string} $pseudo-class [null] - Pseudo-class to append, without the leading colon.
+/// @param {string} $pseudo-element [null] - Pseudo-element to append, without the leading colons.
 /// @param {boolean} $root [false] - Wrap the output in an `@at-root` rule.
 ///
-/// @see {function} functions.pseudo-class
-/// @see {function} functions.pseudo-element
+/// @content Styles applied to the created selector.
+///
+/// @throw You cannot add a suffix with a selector that already has a pseudo-class.
+/// @throw You cannot add a suffix with a selector that already has a pseudo-element.
+/// @throw You cannot set both a pseudo-class and a pseudo-element.
+///
+/// @see {function} pseudo-class
+/// @see {function} pseudo-element
 ///
 /// @access public
 ///
@@ -161,14 +181,16 @@
 }
 
 ///
-/// @example - scss
+/// Wrap styles in a media query.
+///
+/// @example scss
 ///   .foo {
 ///     @include selector.media("screen") {
 ///       color: darkcyan;
 ///     }
 ///   }
 ///
-/// @example - css
+/// @example css
 ///   @media screen {
 ///     .foo {
 ///       color: darkcyan;
@@ -176,6 +198,8 @@
 ///   }
 ///
 /// @param {string} $query - The media query condition.
+///
+/// @content Styles applied within the media query.
 ///
 /// @access public
 ///

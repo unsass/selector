@@ -7,7 +7,7 @@
 @use "sass:selector";
 
 // ------------------------------------------------------------------------- //
-// Privates functions
+// Private functions
 // ------------------------------------------------------------------------- //
 
 // ...
@@ -17,14 +17,18 @@
 // ------------------------------------------------------------------------- //
 
 ///
-/// @example - scss
-///   $selector: pseudo-class(".foo", "hover");
-///   // ".foo:hover"
+/// Append a pseudo-class to a selector.
+///
+/// @example scss
+///   $selector: selector.pseudo-class(".foo", "hover");
+///   // .foo:hover
 ///
 /// @param {string} $selector - Base selector.
-/// @param {string} $pseudo-class - Pseudo-class name (without the leading colon).
+/// @param {string} $pseudo-class - Pseudo-class name, without the leading colon.
 ///
-/// @return {string} The selector suffixed with the pseudo-class.
+/// @return {list} The selector suffixed with the pseudo-class.
+///
+/// @see {function} pseudo-element
 ///
 /// @access public
 ///
@@ -33,14 +37,18 @@
 }
 
 ///
-/// @example - scss
-///   $selector: pseudo-element(".foo", "before");
-///   // ".foo::before"
+/// Append a pseudo-element to a selector.
+///
+/// @example scss
+///   $selector: selector.pseudo-element(".foo", "before");
+///   // .foo::before
 ///
 /// @param {string} $selector - Base selector.
-/// @param {string} $pseudo-element - Pseudo-element name (without the leading colons).
+/// @param {string} $pseudo-element - Pseudo-element name, without the leading colons.
 ///
-/// @return {string} The selector suffixed with the pseudo-element.
+/// @return {list} The selector suffixed with the pseudo-element.
+///
+/// @see {function} pseudo-class
 ///
 /// @access public
 ///
@@ -49,14 +57,18 @@
 }
 
 ///
-/// @example - scss
-///   $selector: is("article", "h1", "h2");
-///   // "article:is(h1, h2)"
+/// Append an `:is()` pseudo-class to a selector.
+///
+/// @example scss
+///   $selector: selector.is("article", "h1", "h2");
+///   // article:is(h1, h2)
 ///
 /// @param {string} $selector - Base selector.
 /// @param {arglist} $args - One or more selectors to match.
 ///
-/// @return {selector} The selector restricted to the `:is()` matches.
+/// @return {list} The selector restricted to the `:is()` matches.
+///
+/// @see {function} where
 ///
 /// @access public
 ///
@@ -65,14 +77,18 @@
 }
 
 ///
-/// @example - scss
-///   $selector: where(".prose", "a", "button");
-///   // ".prose:where(a, button)"
+/// Append a `:where()` pseudo-class to a selector, matching with zero specificity.
+///
+/// @example scss
+///   $selector: selector.where(".prose", "a", "button");
+///   // .prose:where(a, button)
 ///
 /// @param {string} $selector - Base selector.
-/// @param {arglist} $args - One or more selectors to match (with zero specificity).
+/// @param {arglist} $args - One or more selectors to match.
 ///
-/// @return {selector} The selector restricted to the `:where()` matches.
+/// @return {list} The selector restricted to the `:where()` matches.
+///
+/// @see {function} is
 ///
 /// @access public
 ///
@@ -81,14 +97,16 @@
 }
 
 ///
-/// @example - scss
-///   $selector: has(".card", "> img");
-///   // ".card:has(> img)"
+/// Append a `:has()` pseudo-class to a selector.
+///
+/// @example scss
+///   $selector: selector.has(".card", "> img");
+///   // .card:has(> img)
 ///
 /// @param {string} $selector - Base selector.
 /// @param {arglist} $args - One or more relative selectors the element must contain.
 ///
-/// @return {selector} The selector restricted to elements matching the `:has()` condition.
+/// @return {list} The selector restricted to elements matching the `:has()` condition.
 ///
 /// @access public
 ///
@@ -97,16 +115,18 @@
 }
 
 ///
-/// Negation pseudo-class. Outputs the CSS `:not()` (renamed because `not` is a reserved Sass keyword).
+/// Append a `:not()` pseudo-class to a selector.
 ///
-/// @example - scss
-///   $selector: exclude(".btn", ".btn--disabled");
-///   // ".btn:not(.btn--disabled)"
+/// Named `exclude()` because `not` is a reserved Sass keyword.
+///
+/// @example scss
+///   $selector: selector.exclude(".btn", ".btn--disabled");
+///   // .btn:not(.btn--disabled)
 ///
 /// @param {string} $selector - Base selector.
 /// @param {arglist} $args - One or more selectors to exclude.
 ///
-/// @return {selector} The selector excluding the `:not()` matches.
+/// @return {list} The selector excluding the `:not()` matches.
 ///
 /// @access public
 ///
@@ -115,13 +135,17 @@
 }
 
 ///
-/// @example - scss
-///   $selector: to-id("foo");
+/// Turn a name into an id selector.
+///
+/// @example scss
+///   $selector: selector.to-id("foo");
 ///   // "#foo"
 ///
-/// @param {string} $name - Selector name (without the leading `#`).
+/// @param {string} $name - Selector name, without the leading `#`.
 ///
 /// @return {string} The id selector.
+///
+/// @see {function} to-class
 ///
 /// @access public
 ///
@@ -130,13 +154,17 @@
 }
 
 ///
-/// @example - scss
-///   $selector: to-class("foo");
+/// Turn a name into a class selector.
+///
+/// @example scss
+///   $selector: selector.to-class("foo");
 ///   // ".foo"
 ///
-/// @param {string} $name - Selector name (without the leading `.`).
+/// @param {string} $name - Selector name, without the leading `.`.
 ///
 /// @return {string} The class selector.
+///
+/// @see {function} to-id
 ///
 /// @access public
 ///
